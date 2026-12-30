@@ -1,26 +1,92 @@
+
 // use prisma-8
 
 capabilities {
-  +postgres18
+  +postgres17
   +postgresDriver
 }
 
-model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
-  name      String?
-  posts     Post[]
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+enum GroupRole {
+  OWNER
+  ADMIN
+  MEMBER
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
+model User {
+  id        Uuid     @id @onCreate(uuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
   updatedAt temporal.UpdatedAt
+
+  riotAccounts     RiotAccount[]
+  createdGroups    Group[]           @relation("GroupCreator")
+  groupMemberships GroupMembership[]
+}
+
+model RiotAccount {
+  id             Uuid   @id @onCreate(uuid())
+  puuid          String @unique
+  gameName       String
+  tagLine        String
+  platform       String
+  regionalRoute  String
+  ownerUserId    Uuid?
+
+  createdAt DateTime @default(now())
+  updatedAt temporal.UpdatedAt
+
+  ownerUser        User?               @relation(fields: [ownerUserId], references: [id], onDelete: SetNull)
+  groupAssociations GroupRiotAccount[]
+
+  @@index([ownerUserId])
+  @@index([platform])
+}
+
+model Group {
+  id              Uuid   @id @onCreate(uuid())
+  name            String
+  description     String?
+  createdByUserId Uuid
+
+  createdAt DateTime @default(now())
+  updatedAt temporal.UpdatedAt
+
+  createdBy   User                @relation("GroupCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  memberships GroupMembership[]
+  riotAccounts GroupRiotAccount[]
+
+  @@index([createdByUserId])
+}
+
+model GroupMembership {
+  id      Uuid      @id @onCreate(uuid())
+  groupId Uuid
+  userId  Uuid
+  role    GroupRole @default(MEMBER)
+
+  joinedAt DateTime @default(now())
+  leftAt   DateTime?
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Restrict)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@unique([groupId, userId, joinedAt])
+  @@index([userId, leftAt])
+  @@index([groupId, leftAt])
+}
+
+model GroupRiotAccount {
+  id            Uuid @id @onCreate(uuid())
+  groupId       Uuid
+  riotAccountId Uuid
+
+  joinedAt DateTime @default(now())
+  leftAt   DateTime?
+
+  group       Group       @relation(fields: [groupId], references: [id], onDelete: Restrict)
+  riotAccount RiotAccount @relation(fields: [riotAccountId], references: [id], onDelete: Restrict)
+
+  @@unique([groupId, riotAccountId, joinedAt])
+  @@index([riotAccountId, leftAt])
 }
