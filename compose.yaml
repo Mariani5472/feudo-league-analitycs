@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: lol-analytics-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lol_user
+      POSTGRES_PASSWORD: lol_dev_password
+      POSTGRES_DB: lol_analytics
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
