@@ -1,0 +1,1258 @@
+[
+  {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.Group",
+    "label": "Create table \"Group\"",
+    "summary": "Creates table \"Group\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Group"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Group\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Group\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Group\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Group\"",
+        "sql": "CREATE TABLE \"public\".\"Group\" (\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"createdByUserId\" uuid NOT NULL,\n  \"description\" text,\n  \"id\" uuid NOT NULL,\n  \"name\" text NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Group\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Group\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Group\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.GroupMembership",
+    "label": "Create table \"GroupMembership\"",
+    "summary": "Creates table \"GroupMembership\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "GroupMembership"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"GroupMembership\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"GroupMembership\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"GroupMembership\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"GroupMembership\"",
+        "sql": "CREATE TABLE \"public\".\"GroupMembership\" (\n  \"groupId\" uuid NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"joinedAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"leftAt\" timestamptz(3),\n  \"role\" text DEFAULT 'MEMBER' NOT NULL,\n  \"userId\" uuid NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"GroupMembership_role_check_50a44636\" CHECK (\"role\" IN ('OWNER', 'ADMIN', 'MEMBER'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"GroupMembership\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"GroupMembership\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"GroupMembership\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.GroupRiotAccount",
+    "label": "Create table \"GroupRiotAccount\"",
+    "summary": "Creates table \"GroupRiotAccount\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "GroupRiotAccount"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"GroupRiotAccount\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"GroupRiotAccount\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"GroupRiotAccount\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"GroupRiotAccount\"",
+        "sql": "CREATE TABLE \"public\".\"GroupRiotAccount\" (\n  \"groupId\" uuid NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"joinedAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"leftAt\" timestamptz(3),\n  \"riotAccountId\" uuid NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"GroupRiotAccount\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"GroupRiotAccount\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"GroupRiotAccount\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.RiotAccount",
+    "label": "Create table \"RiotAccount\"",
+    "summary": "Creates table \"RiotAccount\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "RiotAccount"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"RiotAccount\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"RiotAccount\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"RiotAccount\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"RiotAccount\"",
+        "sql": "CREATE TABLE \"public\".\"RiotAccount\" (\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"gameName\" text NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"ownerUserId\" uuid,\n  \"platform\" text NOT NULL,\n  \"puuid\" text NOT NULL,\n  \"regionalRoute\" text NOT NULL,\n  \"tagLine\" text NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"RiotAccount\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"RiotAccount\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"RiotAccount\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.User",
+    "label": "Create table \"User\"",
+    "summary": "Creates table \"User\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"User\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"User\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"User\"",
+        "sql": "CREATE TABLE \"public\".\"User\" (\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"email\" text NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"name\" text,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"User\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"User\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"User\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.GroupMembership.GroupMembership_groupId_userId_joinedAt_key",
+    "label": "Add unique constraint on \"GroupMembership\" (groupId, userId, joinedAt)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "GroupMembership_groupId_userId_joinedAt_key",
+        "table": "GroupMembership"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"GroupMembership_groupId_userId_joinedAt_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "GroupMembership_groupId_userId_joinedAt_key",
+          "public",
+          "\"public\".\"GroupMembership\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"GroupMembership_groupId_userId_joinedAt_key\" on \"GroupMembership\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"GroupMembership_groupId_userId_joinedAt_key\"",
+        "sql": "ALTER TABLE \"public\".\"GroupMembership\" ADD CONSTRAINT \"GroupMembership_groupId_userId_joinedAt_key\" UNIQUE (\"groupId\", \"userId\", \"joinedAt\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"GroupMembership_groupId_userId_joinedAt_key\" exists on (groupId, userId, joinedAt)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "GroupMembership_groupId_userId_joinedAt_key",
+          "public",
+          "\"public\".\"GroupMembership\"",
+          "u",
+          "[\"groupId\",\"userId\",\"joinedAt\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.GroupRiotAccount.GroupRiotAccount_groupId_riotAccountId_joinedAt_key",
+    "label": "Add unique constraint on \"GroupRiotAccount\" (groupId, riotAccountId, joinedAt)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "GroupRiotAccount_groupId_riotAccountId_joinedAt_key",
+        "table": "GroupRiotAccount"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"GroupRiotAccount_groupId_riotAccountId_joinedAt_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "GroupRiotAccount_groupId_riotAccountId_joinedAt_key",
+          "public",
+          "\"public\".\"GroupRiotAccount\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"GroupRiotAccount_groupId_riotAccountId_joinedAt_key\" on \"GroupRiotAccount\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"GroupRiotAccount_groupId_riotAccountId_joinedAt_key\"",
+        "sql": "ALTER TABLE \"public\".\"GroupRiotAccount\" ADD CONSTRAINT \"GroupRiotAccount_groupId_riotAccountId_joinedAt_key\" UNIQUE (\"groupId\", \"riotAccountId\", \"joinedAt\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"GroupRiotAccount_groupId_riotAccountId_joinedAt_key\" exists on (groupId, riotAccountId, joinedAt)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "GroupRiotAccount_groupId_riotAccountId_joinedAt_key",
+          "public",
+          "\"public\".\"GroupRiotAccount\"",
+          "u",
+          "[\"groupId\",\"riotAccountId\",\"joinedAt\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.RiotAccount.RiotAccount_puuid_key",
+    "label": "Add unique constraint on \"RiotAccount\" (puuid)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "RiotAccount_puuid_key",
+        "table": "RiotAccount"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"RiotAccount_puuid_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "RiotAccount_puuid_key",
+          "public",
+          "\"public\".\"RiotAccount\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"RiotAccount_puuid_key\" on \"RiotAccount\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"RiotAccount_puuid_key\"",
+        "sql": "ALTER TABLE \"public\".\"RiotAccount\" ADD CONSTRAINT \"RiotAccount_puuid_key\" UNIQUE (\"puuid\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"RiotAccount_puuid_key\" exists on (puuid)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "RiotAccount_puuid_key",
+          "public",
+          "\"public\".\"RiotAccount\"",
+          "u",
+          "[\"puuid\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.User.User_email_key",
+    "label": "Add unique constraint on \"User\" (email)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "User_email_key",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"User_email_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "User_email_key",
+          "public",
+          "\"public\".\"User\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"User_email_key\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"User_email_key\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD CONSTRAINT \"User_email_key\" UNIQUE (\"email\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"User_email_key\" exists on (email)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "User_email_key",
+          "public",
+          "\"public\".\"User\"",
+          "u",
+          "[\"email\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Group.Group_createdByUserId_idx_93e8a540",
+    "label": "Create index \"Group_createdByUserId_idx_93e8a540\" on \"Group\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Group_createdByUserId_idx_93e8a540",
+        "table": "Group"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Group_createdByUserId_idx_93e8a540\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Group_createdByUserId_idx_93e8a540\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Group_createdByUserId_idx_93e8a540\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Group_createdByUserId_idx_93e8a540\"",
+        "sql": "CREATE INDEX \"Group_createdByUserId_idx_93e8a540\" ON \"public\".\"Group\" (\"createdByUserId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Group_createdByUserId_idx_93e8a540\" exists on \"Group\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Group_createdByUserId_idx_93e8a540\"",
+          "i",
+          "I",
+          "\"public\".\"Group\"",
+          "btree",
+          "[\"createdByUserId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.GroupMembership.GroupMembership_groupId_idx_e2fb5578",
+    "label": "Create index \"GroupMembership_groupId_idx_e2fb5578\" on \"GroupMembership\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "GroupMembership_groupId_idx_e2fb5578",
+        "table": "GroupMembership"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"GroupMembership_groupId_idx_e2fb5578\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"GroupMembership_groupId_idx_e2fb5578\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"GroupMembership_groupId_idx_e2fb5578\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"GroupMembership_groupId_idx_e2fb5578\"",
+        "sql": "CREATE INDEX \"GroupMembership_groupId_idx_e2fb5578\" ON \"public\".\"GroupMembership\" (\"groupId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"GroupMembership_groupId_idx_e2fb5578\" exists on \"GroupMembership\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"GroupMembership_groupId_idx_e2fb5578\"",
+          "i",
+          "I",
+          "\"public\".\"GroupMembership\"",
+          "btree",
+          "[\"groupId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.GroupMembership.GroupMembership_groupId_leftAt_idx_59dd42e3",
+    "label": "Create index \"GroupMembership_groupId_leftAt_idx_59dd42e3\" on \"GroupMembership\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "GroupMembership_groupId_leftAt_idx_59dd42e3",
+        "table": "GroupMembership"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"GroupMembership_groupId_leftAt_idx_59dd42e3\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"GroupMembership_groupId_leftAt_idx_59dd42e3\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"GroupMembership_groupId_leftAt_idx_59dd42e3\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"GroupMembership_groupId_leftAt_idx_59dd42e3\"",
+        "sql": "CREATE INDEX \"GroupMembership_groupId_leftAt_idx_59dd42e3\" ON \"public\".\"GroupMembership\" (\"groupId\", \"leftAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"GroupMembership_groupId_leftAt_idx_59dd42e3\" exists on \"GroupMembership\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"GroupMembership_groupId_leftAt_idx_59dd42e3\"",
+          "i",
+          "I",
+          "\"public\".\"GroupMembership\"",
+          "btree",
+          "[\"groupId\",\"leftAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.GroupMembership.GroupMembership_userId_idx_a489d58a",
+    "label": "Create index \"GroupMembership_userId_idx_a489d58a\" on \"GroupMembership\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "GroupMembership_userId_idx_a489d58a",
+        "table": "GroupMembership"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"GroupMembership_userId_idx_a489d58a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"GroupMembership_userId_idx_a489d58a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"GroupMembership_userId_idx_a489d58a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"GroupMembership_userId_idx_a489d58a\"",
+        "sql": "CREATE INDEX \"GroupMembership_userId_idx_a489d58a\" ON \"public\".\"GroupMembership\" (\"userId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"GroupMembership_userId_idx_a489d58a\" exists on \"GroupMembership\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"GroupMembership_userId_idx_a489d58a\"",
+          "i",
+          "I",
+          "\"public\".\"GroupMembership\"",
+          "btree",
+          "[\"userId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.GroupMembership.GroupMembership_userId_leftAt_idx_28bf66cd",
+    "label": "Create index \"GroupMembership_userId_leftAt_idx_28bf66cd\" on \"GroupMembership\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "GroupMembership_userId_leftAt_idx_28bf66cd",
+        "table": "GroupMembership"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"GroupMembership_userId_leftAt_idx_28bf66cd\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"GroupMembership_userId_leftAt_idx_28bf66cd\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"GroupMembership_userId_leftAt_idx_28bf66cd\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"GroupMembership_userId_leftAt_idx_28bf66cd\"",
+        "sql": "CREATE INDEX \"GroupMembership_userId_leftAt_idx_28bf66cd\" ON \"public\".\"GroupMembership\" (\"userId\", \"leftAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"GroupMembership_userId_leftAt_idx_28bf66cd\" exists on \"GroupMembership\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"GroupMembership_userId_leftAt_idx_28bf66cd\"",
+          "i",
+          "I",
+          "\"public\".\"GroupMembership\"",
+          "btree",
+          "[\"userId\",\"leftAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.GroupRiotAccount.GroupRiotAccount_groupId_idx_e2fb5578",
+    "label": "Create index \"GroupRiotAccount_groupId_idx_e2fb5578\" on \"GroupRiotAccount\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "GroupRiotAccount_groupId_idx_e2fb5578",
+        "table": "GroupRiotAccount"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"GroupRiotAccount_groupId_idx_e2fb5578\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"GroupRiotAccount_groupId_idx_e2fb5578\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"GroupRiotAccount_groupId_idx_e2fb5578\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"GroupRiotAccount_groupId_idx_e2fb5578\"",
+        "sql": "CREATE INDEX \"GroupRiotAccount_groupId_idx_e2fb5578\" ON \"public\".\"GroupRiotAccount\" (\"groupId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"GroupRiotAccount_groupId_idx_e2fb5578\" exists on \"GroupRiotAccount\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"GroupRiotAccount_groupId_idx_e2fb5578\"",
+          "i",
+          "I",
+          "\"public\".\"GroupRiotAccount\"",
+          "btree",
+          "[\"groupId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.GroupRiotAccount.GroupRiotAccount_riotAccountId_idx_be5244e2",
+    "label": "Create index \"GroupRiotAccount_riotAccountId_idx_be5244e2\" on \"GroupRiotAccount\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "GroupRiotAccount_riotAccountId_idx_be5244e2",
+        "table": "GroupRiotAccount"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"GroupRiotAccount_riotAccountId_idx_be5244e2\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"GroupRiotAccount_riotAccountId_idx_be5244e2\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"GroupRiotAccount_riotAccountId_idx_be5244e2\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"GroupRiotAccount_riotAccountId_idx_be5244e2\"",
+        "sql": "CREATE INDEX \"GroupRiotAccount_riotAccountId_idx_be5244e2\" ON \"public\".\"GroupRiotAccount\" (\"riotAccountId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"GroupRiotAccount_riotAccountId_idx_be5244e2\" exists on \"GroupRiotAccount\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"GroupRiotAccount_riotAccountId_idx_be5244e2\"",
+          "i",
+          "I",
+          "\"public\".\"GroupRiotAccount\"",
+          "btree",
+          "[\"riotAccountId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.GroupRiotAccount.GroupRiotAccount_riotAccountId_leftAt_idx_fd9b687d",
+    "label": "Create index \"GroupRiotAccount_riotAccountId_leftAt_idx_fd9b687d\" on \"GroupRiotAccount\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "GroupRiotAccount_riotAccountId_leftAt_idx_fd9b687d",
+        "table": "GroupRiotAccount"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"GroupRiotAccount_riotAccountId_leftAt_idx_fd9b687d\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"GroupRiotAccount_riotAccountId_leftAt_idx_fd9b687d\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"GroupRiotAccount_riotAccountId_leftAt_idx_fd9b687d\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"GroupRiotAccount_riotAccountId_leftAt_idx_fd9b687d\"",
+        "sql": "CREATE INDEX \"GroupRiotAccount_riotAccountId_leftAt_idx_fd9b687d\" ON \"public\".\"GroupRiotAccount\" (\"riotAccountId\", \"leftAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"GroupRiotAccount_riotAccountId_leftAt_idx_fd9b687d\" exists on \"GroupRiotAccount\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"GroupRiotAccount_riotAccountId_leftAt_idx_fd9b687d\"",
+          "i",
+          "I",
+          "\"public\".\"GroupRiotAccount\"",
+          "btree",
+          "[\"riotAccountId\",\"leftAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.RiotAccount.RiotAccount_ownerUserId_idx_f93ae154",
+    "label": "Create index \"RiotAccount_ownerUserId_idx_f93ae154\" on \"RiotAccount\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "RiotAccount_ownerUserId_idx_f93ae154",
+        "table": "RiotAccount"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"RiotAccount_ownerUserId_idx_f93ae154\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"RiotAccount_ownerUserId_idx_f93ae154\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"RiotAccount_ownerUserId_idx_f93ae154\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"RiotAccount_ownerUserId_idx_f93ae154\"",
+        "sql": "CREATE INDEX \"RiotAccount_ownerUserId_idx_f93ae154\" ON \"public\".\"RiotAccount\" (\"ownerUserId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"RiotAccount_ownerUserId_idx_f93ae154\" exists on \"RiotAccount\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"RiotAccount_ownerUserId_idx_f93ae154\"",
+          "i",
+          "I",
+          "\"public\".\"RiotAccount\"",
+          "btree",
+          "[\"ownerUserId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.RiotAccount.RiotAccount_platform_idx_b8f7b2d3",
+    "label": "Create index \"RiotAccount_platform_idx_b8f7b2d3\" on \"RiotAccount\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "RiotAccount_platform_idx_b8f7b2d3",
+        "table": "RiotAccount"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"RiotAccount_platform_idx_b8f7b2d3\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"RiotAccount_platform_idx_b8f7b2d3\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"RiotAccount_platform_idx_b8f7b2d3\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"RiotAccount_platform_idx_b8f7b2d3\"",
+        "sql": "CREATE INDEX \"RiotAccount_platform_idx_b8f7b2d3\" ON \"public\".\"RiotAccount\" (\"platform\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"RiotAccount_platform_idx_b8f7b2d3\" exists on \"RiotAccount\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"RiotAccount_platform_idx_b8f7b2d3\"",
+          "i",
+          "I",
+          "\"public\".\"RiotAccount\"",
+          "btree",
+          "[\"platform\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Group.Group_createdByUserId_fkey",
+    "label": "Add foreign key \"Group_createdByUserId_fkey\" on \"Group\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Group_createdByUserId_fkey",
+        "table": "Group"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Group_createdByUserId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Group_createdByUserId_fkey",
+          "public",
+          "\"public\".\"Group\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Group_createdByUserId_fkey\" on \"Group\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Group_createdByUserId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Group\"\nADD CONSTRAINT \"Group_createdByUserId_fkey\"\nFOREIGN KEY (\"createdByUserId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Group_createdByUserId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Group_createdByUserId_fkey",
+          "public",
+          "\"public\".\"Group\"",
+          "f",
+          "[\"createdByUserId\"]",
+          "\"public\".\"User\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.GroupMembership.GroupMembership_groupId_fkey",
+    "label": "Add foreign key \"GroupMembership_groupId_fkey\" on \"GroupMembership\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "GroupMembership_groupId_fkey",
+        "table": "GroupMembership"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"GroupMembership_groupId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "GroupMembership_groupId_fkey",
+          "public",
+          "\"public\".\"GroupMembership\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"GroupMembership_groupId_fkey\" on \"GroupMembership\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"GroupMembership_groupId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"GroupMembership\"\nADD CONSTRAINT \"GroupMembership_groupId_fkey\"\nFOREIGN KEY (\"groupId\")\nREFERENCES \"public\".\"Group\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"GroupMembership_groupId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "GroupMembership_groupId_fkey",
+          "public",
+          "\"public\".\"GroupMembership\"",
+          "f",
+          "[\"groupId\"]",
+          "\"public\".\"Group\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.GroupMembership.GroupMembership_userId_fkey",
+    "label": "Add foreign key \"GroupMembership_userId_fkey\" on \"GroupMembership\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "GroupMembership_userId_fkey",
+        "table": "GroupMembership"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"GroupMembership_userId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "GroupMembership_userId_fkey",
+          "public",
+          "\"public\".\"GroupMembership\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"GroupMembership_userId_fkey\" on \"GroupMembership\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"GroupMembership_userId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"GroupMembership\"\nADD CONSTRAINT \"GroupMembership_userId_fkey\"\nFOREIGN KEY (\"userId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"GroupMembership_userId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "GroupMembership_userId_fkey",
+          "public",
+          "\"public\".\"GroupMembership\"",
+          "f",
+          "[\"userId\"]",
+          "\"public\".\"User\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.GroupRiotAccount.GroupRiotAccount_groupId_fkey",
+    "label": "Add foreign key \"GroupRiotAccount_groupId_fkey\" on \"GroupRiotAccount\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "GroupRiotAccount_groupId_fkey",
+        "table": "GroupRiotAccount"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"GroupRiotAccount_groupId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "GroupRiotAccount_groupId_fkey",
+          "public",
+          "\"public\".\"GroupRiotAccount\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"GroupRiotAccount_groupId_fkey\" on \"GroupRiotAccount\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"GroupRiotAccount_groupId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"GroupRiotAccount\"\nADD CONSTRAINT \"GroupRiotAccount_groupId_fkey\"\nFOREIGN KEY (\"groupId\")\nREFERENCES \"public\".\"Group\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"GroupRiotAccount_groupId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "GroupRiotAccount_groupId_fkey",
+          "public",
+          "\"public\".\"GroupRiotAccount\"",
+          "f",
+          "[\"groupId\"]",
+          "\"public\".\"Group\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.GroupRiotAccount.GroupRiotAccount_riotAccountId_fkey",
+    "label": "Add foreign key \"GroupRiotAccount_riotAccountId_fkey\" on \"GroupRiotAccount\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "GroupRiotAccount_riotAccountId_fkey",
+        "table": "GroupRiotAccount"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"GroupRiotAccount_riotAccountId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "GroupRiotAccount_riotAccountId_fkey",
+          "public",
+          "\"public\".\"GroupRiotAccount\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"GroupRiotAccount_riotAccountId_fkey\" on \"GroupRiotAccount\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"GroupRiotAccount_riotAccountId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"GroupRiotAccount\"\nADD CONSTRAINT \"GroupRiotAccount_riotAccountId_fkey\"\nFOREIGN KEY (\"riotAccountId\")\nREFERENCES \"public\".\"RiotAccount\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"GroupRiotAccount_riotAccountId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "GroupRiotAccount_riotAccountId_fkey",
+          "public",
+          "\"public\".\"GroupRiotAccount\"",
+          "f",
+          "[\"riotAccountId\"]",
+          "\"public\".\"RiotAccount\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.RiotAccount.RiotAccount_ownerUserId_fkey",
+    "label": "Add foreign key \"RiotAccount_ownerUserId_fkey\" on \"RiotAccount\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "RiotAccount_ownerUserId_fkey",
+        "table": "RiotAccount"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"RiotAccount_ownerUserId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "RiotAccount_ownerUserId_fkey",
+          "public",
+          "\"public\".\"RiotAccount\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"RiotAccount_ownerUserId_fkey\" on \"RiotAccount\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"RiotAccount_ownerUserId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"RiotAccount\"\nADD CONSTRAINT \"RiotAccount_ownerUserId_fkey\"\nFOREIGN KEY (\"ownerUserId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE SET NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"RiotAccount_ownerUserId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "RiotAccount_ownerUserId_fkey",
+          "public",
+          "\"public\".\"RiotAccount\"",
+          "f",
+          "[\"ownerUserId\"]",
+          "\"public\".\"User\"",
+          "[\"id\"]",
+          "n",
+          "a"
+        ]
+      }
+    ]
+  }
+]
